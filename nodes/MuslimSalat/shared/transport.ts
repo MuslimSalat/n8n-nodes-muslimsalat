@@ -39,7 +39,8 @@ export async function muslimSalatRequest(
 		}
 		return await this.helpers.httpRequest(options);
 	} catch (error) {
-		const status = (error as { httpCode?: string; statusCode?: number }).statusCode;
+		const err = error as { statusCode?: number; httpCode?: string; response?: { status?: number } };
+		const status = err.statusCode ?? err.response?.status ?? Number(err.httpCode);
 		const message =
 			status === 429
 				? 'The MuslimSalat API rate limit was reached. Wait a minute and try again, or add a free API key.'
